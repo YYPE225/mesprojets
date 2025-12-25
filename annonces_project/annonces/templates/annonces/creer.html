@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Créer une annonce{% endblock %}
+
+{% block content %}
+<h1>Créer une annonce</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Publier</button>
+</form>
+
+<a href="{% url 'annonces:liste' %}">Retour</a>
+{% endblock %}

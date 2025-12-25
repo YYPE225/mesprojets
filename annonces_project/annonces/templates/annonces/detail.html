@@ -10,6 +10,10 @@
     Publiée par {{ annonce.auteur.username }}
     le {{ annonce.date_creation }}
 </p>
-
+{% if user == annonce.auteur %}
+    <a href="{% url 'annonces:modifier' annonce.id %}">Modifier</a>
+    <a href="{% url 'annonces:supprimer' annonce.id %}">Supprimer</a>
+{% endif %}
 <a href="{% url 'annonces:liste' %}">Retour</a>
 {% endblock %}
+
