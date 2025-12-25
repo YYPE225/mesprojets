@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Annonces</title>
+</head>
+<body>
+    <h1>Liste des annonces</h1>
+
+    <ul>
+        {% for annonce in annonces %}
+            <li>
+                <a href="{% url 'annonces:detail' annonce.id %}">
+                    {{ annonce.titre }}
+                </a>
+                — {{ annonce.auteur.username }}
+            </li>
+        {% empty %}
+            <li>Aucune annonce disponible</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ annonce.titre }}</title>
+</head>
+<body>
+    <h1>{{ annonce.titre }}</h1>
+
+    <p>{{ annonce.description }}</p>
+    <p>
+        Publiée par {{ annonce.auteur.username }}
+        le {{ annonce.date_creation }}
+    </p>
+
+    <a href="{% url 'annonces:liste' %}">Retour</a>
+</body>
+</html>
